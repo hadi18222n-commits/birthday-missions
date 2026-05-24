@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎀 Mission Hafsa 🎀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;700;900&family=Pacifico&display=swap');
+
+:root {
+  --pink1: #ffb3cc;
+  --pink2: #ff6fa8;
+  --pink3: #ff3d87;
+  --lavender: #d8b4fe;
+  --mint: #bbf7d0;
+  --yellow: #fde68a;
+  --peach: #fed7aa;
+  --white: #fff8fb;
+  --dark-pink: #be185d;
+  --text: #4a1942;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--white);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  transition: background 1.5s ease;
+}
+.bg-layer.dark-mode {
+  background: radial-gradient(ellipse at 20% 30%, #1a0030 0%, #0d001a 50%, #000510 100%);
+}
+.bg-layer.cute-mode {
+  background: radial-gradient(ellipse at 30% 20%, #ffe0f0 0%, #ffc8e0 30%, #e8d5ff 60%, #ffd6e0 100%);
+}
+.bg-layer.party-mode {
+  background: linear-gradient(135deg, #ffb3cc 0%, #e8d5ff 25%, #b3f0d0 50%, #ffd6a0 75%, #ffb3cc 100%);
+  background-size: 400% 400%;
+  animation: partyBg 4s ease infinite;
+}
+@keyframes partyBg {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Stars bg */
+.stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: starTwinkle ease-in-out infinite;
+}
+@keyframes starTwinkle {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Floating bubbles */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0.12;
+  animation: bubbleFloat ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes bubbleFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ===== SCENE SYSTEM ===== */
+.scene {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.8s ease;
+  z-index: 10;
+}
+.scene.active { opacity: 1; pointer-events: all; }
+
+/* ===== SCENE 0: START ===== */
+#s0 { z-index: 10; }
+
+.pookie-intro {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 15px;
+  text-align: center;
+  padding: 20px;
+}
+
+.pookie-gif-wrap {
+  width: clamp(100px, 22vw, 180px);
+  height: clamp(100px, 22vw, 180px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--pink2);
+  box-shadow: 0 0 0 8px rgba(255,111,168,0.2), 0 0 40px rgba(255,111,168,0.3);
+  animation: floatBob 2s ease-in-out infinite alternate;
+  background: var(--pink1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem;
+}
+@keyframes floatBob {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-12px) rotate(2deg); }
+}
+
+.intro-title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  color: var(--pink3);
+  text-shadow: 3px 3px 0 rgba(255,61,135,0.15);
+  line-height: 1.1;
+}
+
+.intro-sub {
+  font-size: clamp(0.7rem, 2vw, 0.95rem);
+  color: var(--text);
+  opacity: 0.6;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.cute-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  font-weight: 800;
+  padding: 14px 40px;
+  background: linear-gradient(135deg, var(--pink2), var(--pink3));
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  box-shadow: 0 8px 25px rgba(255,61,135,0.35), 0 2px 0 rgba(0,0,0,0.1);
+  transition: all 0.2s;
+  animation: btnPulse 2s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+.cute-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer { to { left: 100%; } }
+@keyframes btnPulse {
+  0%,100% { transform: scale(1); box-shadow: 0 8px 25px rgba(255,61,135,0.35); }
+  50% { transform: scale(1.03); box-shadow: 0 12px 35px rgba(255,61,135,0.5); }
+}
+.cute-btn:hover { transform: scale(1.05) translateY(-2px); }
+.cute-btn:active { transform: scale(0.97); }
+
+/* ===== SCENE 1: MISSION REVEAL ===== */
+.mission-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  padding: clamp(20px, 4vw, 40px);
+  max-width: min(550px, 92vw);
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255,111,168,0.25), 0 0 0 2px rgba(255,179,204,0.5);
+  border: 2px solid rgba(255,179,204,0.6);
+  position: relative;
+  overflow: hidden;
+}
+.mission-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--pink1), var(--lavender), var(--mint), var(--yellow), var(--pink1));
+  background-size: 200%;
+  animation: rainbowSlide 2s linear infinite;
+}
+@keyframes rainbowSlide { to { background-position: 200% center; } }
+
+.mission-label {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: var(--pink2);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.mission-big {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2rem, 7vw, 4rem);
+  background: linear-gradient(135deg, var(--pink3), var(--dark-pink), var(--lavender));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 5px;
+  animation: titleShine 2s ease-in-out infinite alternate;
+}
+@keyframes titleShine {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.2); }
+}
+.target-chip {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff6fa8, #be185d);
+  color: #fff;
+  padding: 8px 25px;
+  border-radius: 50px;
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 800;
+  margin: 10px 0;
+  box-shadow: 0 6px 20px rgba(255,61,135,0.35);
+  animation: chipWiggle 1s ease-in-out infinite alternate;
+}
+@keyframes chipWiggle {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1deg); }
+}
+
+.gif-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(5px, 2vw, 15px);
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.gif-box {
+  width: clamp(55px, 12vw, 85px);
+  height: clamp(55px, 12vw, 85px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid rgba(255,179,204,0.6);
+  background: var(--pink1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  animation: gifFloat ease-in-out infinite alternate;
+  box-shadow: 0 6px 20px rgba(255,111,168,0.2);
+}
+.gif-box:nth-child(1) { animation-duration: 1.8s; }
+.gif-box:nth-child(2) { animation-duration: 2.1s; animation-delay: 0.3s; }
+.gif-box:nth-child(3) { animation-duration: 1.6s; animation-delay: 0.6s; }
+.gif-box:nth-child(4) { animation-duration: 2.3s; animation-delay: 0.2s; }
+@keyframes gifFloat {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* ===== SCENE 2: HACKING (CUTE) ===== */
+.cute-terminal {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: clamp(15px, 3vw, 28px);
+  max-width: min(600px, 94vw);
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(255,111,168,0.2);
+  border: 2px solid rgba(255,179,204,0.5);
+  position: relative;
+}
+.cute-terminal::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #ffb3cc, #d8b4fe, #bbf7d0, #fde68a, #ffb3cc);
+  background-size: 200%;
+  animation: rainbowSlide 2s linear infinite;
+  border-radius: 25px 25px 0 0;
+}
+
+.term-header {
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 12px; margin-bottom: 12px;
+  border-bottom: 2px dashed rgba(255,179,204,0.5);
+}
+.t-dot2 { width: 12px; height: 12px; border-radius: 50%; }
+.t-dot2.r { background: #ff9eb5; }
+.t-dot2.y { background: #fde68a; }
+.t-dot2.g { background: #bbf7d0; border: 1px solid #86efac; }
+.term-ttl {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  color: var(--pink2);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-left: auto;
+}
+.term-gif {
+  width: 35px; height: 35px; font-size: 2rem;
+  display: flex; align-items: center; justify-content: center;
+  animation: termGifSpin 1s linear infinite;
+}
+@keyframes termGifSpin { to { transform: rotate(360deg); } }
+
+.hack-line {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(0.7rem, 1.8vw, 0.88rem);
+  padding: 3px 0;
+  display: flex; align-items: center; gap: 8px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.hack-line.pink { color: var(--pink3); }
+.hack-line.purple { color: #9333ea; }
+.hack-line.green { color: #059669; }
+.hack-line.orange { color: #ea580c; }
+.hack-line.blue { color: #2563eb; }
+.hack-line.dark { color: var(--text); }
+
+.cute-progress-wrap { margin: 8px 0; }
+.cute-progress-label {
+  font-size: clamp(0.65rem, 1.5vw, 0.78rem);
+  color: var(--text);
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex; justify-content: space-between;
+}
+.cute-progress-track {
+  height: 10px;
+  background: rgba(255,179,204,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,179,204,0.5);
+}
+.cute-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pink1), var(--pink2), var(--lavender));
+  border-radius: 10px;
+  transition: width 0.08s;
+  position: relative;
+  overflow: hidden;
+}
+.cute-progress-fill::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shimmer 1s infinite;
+}
+
+/* ===== SCENE 3: PARTY ===== */
+.party-main {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  width: 100%; padding: 10px 15px;
+  max-height: 100vh; overflow: hidden;
+}
+
+.party-title-wrap { text-align: center; }
+.party-title-big {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.6rem, 5.5vw, 3.5rem);
+  background: linear-gradient(135deg, #ff3d87, #9333ea, #ff6fa8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleBounce 0.5s ease-in-out infinite alternate;
+  line-height: 1.1;
+}
+@keyframes titleBounce {
+  from { transform: scale(1) rotate(-0.5deg); }
+  to { transform: scale(1.02) rotate(0.5deg); }
+}
+.party-sub {
+  font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+  color: var(--pink2);
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+/* Stage */
+.stage {
+  position: relative;
+  width: min(680px, 97vw);
+  height: clamp(190px, 35vh, 300px);
+  background: rgba(255,255,255,0.35);
+  border-radius: 25px;
+  border: 2px solid rgba(255,179,204,0.5);
+  overflow: visible;
+  box-shadow: 0 10px 40px rgba(255,111,168,0.15);
+}
+
+/* Stage floor */
+.stage-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 12px;
+  background: linear-gradient(90deg, var(--pink1), var(--lavender), var(--mint), var(--yellow), var(--pink1));
+  background-size: 200%;
+  animation: rainbowSlide 2s linear infinite;
+  border-radius: 0 0 23px 23px;
+}
+
+/* Characters */
+.char2 {
+  position: absolute;
+  bottom: 12px;
+  display: flex; flex-direction: column;
+  align-items: center;
+  animation: charBob ease-in-out infinite alternate;
+}
+@keyframes charBob {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-8px) rotate(2deg); }
+}
+.char2 .emoji { font-size: clamp(1.8rem, 5.5vw, 3.2rem); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
+.char2 .hat { position: absolute; top: clamp(-12px,-3vw,-8px); font-size: clamp(0.8rem, 2.5vw, 1.3rem); }
+.char2 .side-icon { position: absolute; font-size: clamp(0.7rem, 2vw, 1rem); }
+.char2 .label {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(0.5rem, 1.3vw, 0.68rem);
+  font-weight: 800;
+  color: var(--dark-pink);
+  background: rgba(255,255,255,0.85);
+  padding: 2px 7px; border-radius: 10px;
+  margin-top: 2px;
+  white-space: nowrap;
+  border: 1px solid rgba(255,111,168,0.3);
+}
+
+/* Cake */
+.cake-stage {
+  position: absolute;
+  left: 50%; bottom: 12px;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  cursor: pointer;
+  z-index: 5;
+}
+.cake-big {
+  font-size: clamp(3.5rem, 11vw, 6rem);
+  animation: cakeGlow 1.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 15px rgba(255,179,204,0.7));
+  transition: transform 0.2s;
+}
+.cake-big:hover { transform: scale(1.08); }
+@keyframes cakeGlow {
+  from { filter: drop-shadow(0 0 10px rgba(255,179,204,0.5)); }
+  to { filter: drop-shadow(0 0 25px rgba(255,111,168,0.8)) drop-shadow(0 0 40px rgba(216,180,254,0.4)); }
+}
+.cake-cut-big { font-size: clamp(3rem, 9vw, 5rem); display: none; animation: cakeGlow 1.5s ease-in-out infinite alternate; }
+.cut-label {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(0.55rem, 1.3vw, 0.72rem);
+  font-weight: 800;
+  color: var(--pink2);
+  letter-spacing: 2px;
+  animation: blinkPink 1.5s infinite;
+}
+@keyframes blinkPink { 50% { opacity: 0.3; } }
+
+/* Confetti canvas */
+#confCanvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Floating emojis */
+.float-emoji {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-120px) scale(0.4) rotate(20deg); opacity: 0; }
+}
+
+/* Final message banner */
+.final-banner {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,240,248,0.9));
+  border: 2px solid rgba(255,179,204,0.6);
+  border-radius: 20px;
+  padding: clamp(8px, 2vw, 14px) clamp(15px, 4vw, 30px);
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(255,111,168,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.final-banner::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--pink1), var(--lavender), var(--mint), var(--yellow), var(--pink1));
+  background-size: 200%;
+  animation: rainbowSlide 2s linear infinite;
+}
+.final-text {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(0.9rem, 2.8vw, 1.5rem);
+  background: linear-gradient(135deg, var(--pink3), var(--dark-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleBounce 0.6s ease-in-out infinite alternate;
+}
+.final-sub {
+  font-size: clamp(0.6rem, 1.5vw, 0.78rem);
+  color: var(--text);
+  opacity: 0.6;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+/* Click hint */
+.click-hint2 {
+  font-size: clamp(0.55rem, 1.4vw, 0.72rem);
+  color: var(--pink2);
+  letter-spacing: 2px;
+  font-weight: 700;
+  animation: blinkPink 1.5s infinite;
+  text-align: center;
+}
+
+/* Gif row party */
+.party-gifs {
+  display: flex; gap: clamp(5px, 2vw, 12px);
+  justify-content: center; flex-wrap: wrap;
+}
+.party-gif-box {
+  width: clamp(42px, 9vw, 65px);
+  height: clamp(42px, 9vw, 65px);
+  border-radius: 15px;
+  background: rgba(255,255,255,0.6);
+  border: 2px solid rgba(255,179,204,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  animation: gifFloat ease-in-out infinite alternate;
+  box-shadow: 0 4px 15px rgba(255,111,168,0.15);
+}
+.party-gif-box:nth-child(1){animation-duration:1.9s;}
+.party-gif-box:nth-child(2){animation-duration:2.2s;animation-delay:0.2s;}
+.party-gif-box:nth-child(3){animation-duration:1.7s;animation-delay:0.4s;}
+.party-gif-box:nth-child(4){animation-duration:2s;animation-delay:0.1s;}
+.party-gif-box:nth-child(5){animation-duration:1.8s;animation-delay:0.3s;}
+.party-gif-box:nth-child(6){animation-duration:2.1s;animation-delay:0.5s;}
+
+/* Scene overlay flash */
+.flash {
+  position: fixed; inset: 0;
+  background: white;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Cute scrolling top banner */
+.top-ticker {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 30px;
+  background: linear-gradient(135deg, var(--pink2), var(--lavender));
+  display: flex; align-items: center; overflow: hidden;
+  z-index: 100;
+  display: none;
+}
+.ticker-content {
+  white-space: nowrap;
+  animation: tickerScroll 12s linear infinite;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 3px;
+}
+@keyframes tickerScroll { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+/* Kawaii popup */
+.kawaii-popup {
+  position: fixed;
+  background: white;
+  border-radius: 20px;
+  padding: 15px 25px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--pink3);
+  border: 2px solid var(--pink1);
+  box-shadow: 0 10px 30px rgba(255,111,168,0.3);
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0) translateY(20px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.kawaii-popup.show { opacity: 1; transform: scale(1) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="bg-layer dark-mode" id="bg"></div>
+<div class="stars" id="stars"></div>
+<canvas id="confCanvas"></canvas>
+<div class="flash" id="flash"></div>
+
+<!-- Ticker (shown in party) -->
+<div class="top-ticker" id="ticker">
+  <div class="ticker-content">🌸 HAPPY BIRTHDAY HAFSA! 🎀 Mission Complete! 💖 You are the most pookie wookie! 🐱 Stay cute forever! ✨ Wishing you all the love! 🌸 HAPPY BIRTHDAY HAFSA! 🎀</div>
+</div>
+
+<!-- Kawaii popup -->
+<div class="kawaii-popup" id="kawaiiPopup">🐱 Access Granted! So cute~</div>
+
+<!-- Bubbles -->
+<div id="bubblesContainer"></div>
+
+<!-- ============ SCENE 0: START ============ -->
+<div class="scene active" id="s0">
+  <div class="pookie-intro">
+    <div class="pookie-gif-wrap">🐱</div>
+    <div class="intro-title">🎀 Mission:<br>Hafsa 🎯</div>
+    <div class="intro-sub">✨ ultra cute edition ✨</div>
+    <div class="gif-row">
+      <div class="gif-box" style="animation-duration:1.8s;">🌸</div>
+      <div class="gif-box" style="animation-duration:2.1s;animation-delay:0.3s;">💝</div>
+      <div class="gif-box" style="animation-duration:1.6s;animation-delay:0.6s;">🐾</div>
+      <div class="gif-box" style="animation-duration:2.3s;animation-delay:0.2s;">🍰</div>
+    </div>
+    <button class="cute-btn" onclick="startMission()">🌸 Click to Start Mission 🌸</button>
+  </div>
+</div>
+
+<!-- ============ SCENE 1: MISSION REVEAL ============ -->
+<div class="scene" id="s1">
+  <div class="mission-card">
+    <div class="mission-label">🌸 classified operation 🌸</div>
+    <div class="mission-big">Mission Start!</div>
+    <div class="gif-row" style="margin:8px 0;">
+      <div class="gif-box">🎯</div>
+      <div class="gif-box" style="font-size:2.5rem;">🐱</div>
+      <div class="gif-box">🎂</div>
+    </div>
+    <div class="mission-label" style="margin-top:5px;">PRIMARY TARGET</div>
+    <div class="target-chip">Hafsa 🎯💖</div>
+    <div style="margin-top:8px;font-size:0.75rem;color:var(--pink2);font-weight:700;letter-spacing:2px;" id="s1Status">Scanning... 🔍</div>
+  </div>
+</div>
+
+<!-- ============ SCENE 2: CUTE HACKING ============ -->
+<div class="scene" id="s2">
+  <div class="cute-terminal">
+    <div class="term-header">
+      <div class="t-dot2 r"></div>
+      <div class="t-dot2 y"></div>
+      <div class="t-dot2 g"></div>
+      <div class="term-gif">🌸</div>
+      <div class="term-ttl">BIRTHDAY_HACK.cute 🎀</div>
+    </div>
+    <div id="hackLines"></div>
+    <div id="hackBars"></div>
+  </div>
+</div>
+
+<!-- ============ SCENE 3: BIRTHDAY PARTY ============ -->
+<div class="scene" id="s3">
+  <div class="party-main">
+    <!-- Title -->
+    <div class="party-title-wrap">
+      <div class="party-title-big">🎉 Happy Birthday Hafsa! 🎉</div>
+      <div class="party-sub">✨ mission complete ✨</div>
+    </div>
+
+    <!-- Cute GIF row -->
+    <div class="party-gifs">
+      <div class="party-gif-box">🐱</div>
+      <div class="party-gif-box">🌸</div>
+      <div class="party-gif-box">🎀</div>
+      <div class="party-gif-box">💖</div>
+      <div class="party-gif-box">🎊</div>
+      <div class="party-gif-box">✨</div>
+    </div>
+
+    <!-- Stage with characters -->
+    <div class="stage" id="stage">
+      <div class="stage-floor"></div>
+
+      <!-- Pookie (cat) far left -->
+      <div class="char2" style="left:0%;animation-duration:1.7s;animation-delay:0.5s;transform-origin:bottom center;">
+        <span class="side-icon" style="top:-5px;right:-12px;">🎈</span>
+        <div class="hat">🎀</div>
+        <div class="emoji">🐱</div>
+        <div class="label">Pookie 🐾</div>
+      </div>
+
+      <!-- Hadi (monkey watching proudly) -->
+      <div class="char2" style="left:9%;animation-duration:1.9s;animation-delay:0.2s;">
+        <span class="side-icon" style="top:0;right:-12px;">😎</span>
+        <div class="hat">🎩</div>
+        <div class="emoji">🐒</div>
+        <div class="label">Hadi 👑</div>
+      </div>
+
+      <!-- Mono 1 left of cake -->
+      <div class="char2" style="left:21%;animation-duration:1.4s;animation-delay:0.1s;">
+        <div class="hat">🎉</div>
+        <div class="emoji">🐒</div>
+        <div class="label">Mono 1 🎊</div>
+      </div>
+
+      <!-- CAKE CENTER -->
+      <div class="cake-stage" id="cakeStage" onclick="cutCake()">
+        <div class="cake-big" id="cakeBig">🎂</div>
+        <div class="cake-cut-big" id="cakeCutBig">🍰✨</div>
+        <div class="cut-label" id="cutLabel">[ tap cake to cut! 🔪 ]</div>
+      </div>
+
+      <!-- Hafsa main char -->
+      <div class="char2" style="left:54%;animation-duration:1.2s;">
+        <span class="side-icon" style="bottom:-5px;right:-18px;">🔪</span>
+        <div class="hat">🎂</div>
+        <div class="emoji">👧</div>
+        <div class="label" style="background:linear-gradient(135deg,var(--pink2),var(--pink3));color:white;border:none;">Hafsa ⭐</div>
+      </div>
+
+      <!-- Mono 2 right of cake -->
+      <div class="char2" style="right:19%;animation-duration:1.5s;animation-delay:0.3s;">
+        <div class="hat">🥳</div>
+        <div class="emoji">🐒</div>
+        <div class="label">Mono 2 💝</div>
+      </div>
+
+      <!-- Mono 3 -->
+      <div class="char2" style="right:9%;animation-duration:1.6s;animation-delay:0.4s;">
+        <div class="hat">🎊</div>
+        <div class="emoji">🐒</div>
+        <div class="label">Mono 3 🌸</div>
+      </div>
+
+      <!-- Goat -->
+      <div class="char2" style="right:0%;animation-duration:1.8s;animation-delay:0.6s;">
+        <span class="side-icon" style="top:-5px;left:-12px;">🎈</span>
+        <div class="emoji">🐐</div>
+        <div class="label">Goat 🐐</div>
+      </div>
+
+      <!-- Cow (above goat) -->
+      <div class="char2" style="right:1%;bottom:70px;animation-duration:2s;animation-delay:0.7s;transform:scale(0.75);">
+        <span class="side-icon" style="top:-5px;right:-12px;">🎊</span>
+        <div class="emoji">🐄</div>
+        <div class="label">Cow 🐄</div>
+      </div>
+
+      <!-- Pookie cat 2 (above left) -->
+      <div class="char2" style="left:1%;bottom:70px;animation-duration:1.7s;animation-delay:0.8s;transform:scale(0.7);">
+        <span class="side-icon" style="top:-5px;right:-10px;">💝</span>
+        <div class="emoji">🐱</div>
+        <div class="label">Pookie 2 🌸</div>
+      </div>
+
+    </div><!-- /stage -->
+
+    <!-- Final banner -->
+    <div class="final-banner">
+      <div class="final-text">🎀 Happy Birthday Hafsa! 🎉 Mission Complete! 💖</div>
+      <div class="final-sub">✨ you are the most pookie wookie ✨</div>
+    </div>
+
+    <div class="click-hint2" id="clickHint2">🎂 tap the cake to cut it! 🔪</div>
+
+  </div>
+</div>
+
+<script>
+// ===== STARS =====
+(function(){
+  const s = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const d=document.createElement('div');
+    d.className='star';
+    const sz=Math.random()*3+1;
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*3}s;`;
+    s.appendChild(d);
+  }
+})();
+
+// ===== BUBBLES =====
+(function(){
+  const c=document.getElementById('bubblesContainer');
+  const colors=['#ffb3cc','#d8b4fe','#bbf7d0','#fde68a','#fed7aa'];
+  for(let i=0;i<8;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const sz=Math.random()*150+80;
+    b.style.cssText=`width:${sz}px;height:${sz}px;background:${colors[i%colors.length]};left:${Math.random()*90}vw;top:${Math.random()*90}vh;animation-duration:${Math.random()*4+4}s;animation-delay:${Math.random()*3}s;`;
+    c.appendChild(b);
+  }
+})();
+
+// ===== CONFETTI CANVAS =====
+const canvas=document.getElementById('confCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+let particles=[];
+const confColors=['#ffb3cc','#ff6fa8','#d8b4fe','#fde68a','#bbf7d0','#fed7aa','#ff3d87','#9333ea'];
+const confEmojis=['🌸','💖','✨','🎀','⭐','💝','🌟','🎊'];
+let confRunning=false;
+
+function addParticles(n,x,y){
+  for(let i=0;i<n;i++){
+    const isEmoji=Math.random()>0.6;
+    particles.push({
+      x:x||Math.random()*canvas.width,
+      y:y||(-10),
+      vx:(Math.random()-0.5)*8,
+      vy:Math.random()*5+2,
+      rot:Math.random()*360,
+      rotV:(Math.random()-0.5)*10,
+      life:1,
+      decay:Math.random()*0.01+0.008,
+      color:confColors[Math.floor(Math.random()*confColors.length)],
+      emoji:isEmoji?confEmojis[Math.floor(Math.random()*confEmojis.length)]:null,
+      size:Math.random()*10+6,
+      w:Math.random()*12+5,
+      h:Math.random()*6+4,
+    });
+  }
+}
+
+function animConf(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    ctx.save();
+    ctx.globalAlpha=p.life;
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot*Math.PI/180);
+    if(p.emoji){
+      ctx.font=`${p.size*2}px serif`;
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(p.emoji,0,0);
+    } else {
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    }
+    ctx.restore();
+    p.x+=p.vx; p.y+=p.vy; p.rot+=p.rotV;
+    p.vy+=0.08; p.life-=p.decay;
+  }
+  if(confRunning) requestAnimationFrame(animConf);
+  else if(particles.length>0) requestAnimationFrame(animConf);
+}
+
+function startConfetti(){
+  confRunning=true;
+  animConf();
+  // continuous drizzle
+  const iv=setInterval(()=>{
+    if(!confRunning){clearInterval(iv);return;}
+    addParticles(8);
+  },300);
+}
+
+// ===== FLOATING EMOJIS =====
+const floatEmojis=['💖','🌸','✨','🎀','💝','⭐','🌟','🎊','💕','🎈'];
+function spawnFloatEmoji(){
+  const el=document.createElement('div');
+  el.className='float-emoji';
+  el.textContent=floatEmojis[Math.floor(Math.random()*floatEmojis.length)];
+  el.style.cssText=`left:${Math.random()*90+5}vw;bottom:${Math.random()*40+10}vh;font-size:${Math.random()*1.2+0.8}rem;animation-duration:${Math.random()*1.5+1.5}s;`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+// ===== SCENE TRANSITION =====
+function flash(cb){
+  const f=document.getElementById('flash');
+  f.style.opacity='1';
+  setTimeout(()=>{cb();f.style.opacity='0';},300);
+}
+function goScene(id){
+  flash(()=>{
+    document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  });
+}
+
+// ===== POPUP =====
+function showPopup(txt,x,y){
+  const p=document.getElementById('kawaiiPopup');
+  p.textContent=txt;
+  p.style.left=(x||window.innerWidth/2-100)+'px';
+  p.style.top=(y||window.innerHeight/2-50)+'px';
+  p.classList.add('show');
+  setTimeout(()=>p.classList.remove('show'),2500);
+}
+
+// ===== HACK LINES =====
+const hackData=[
+  {t:'> Initializing birthday_hack.cute... 🌸', c:'pink', d:0},
+  {t:'> Connecting to Hafsa\'s cute server... 💻', c:'dark', d:500},
+  {t:'> [ALERT] Extreme cuteness detected! 🐱', c:'purple', d:1100},
+  {t:'> Loading pookie wookie protocols... 🎀', c:'pink', d:1700},
+  {pb:1, label:'Hacking Birthday Database 🍰', d:2100},
+  {t:'> SUCCESS: Access Granted! ✅', c:'green', d:3200},
+  {t:'> Deploying monkey squad... 🐒🐒🐒', c:'orange', d:3700},
+  {pb:2, label:'Loading Cake Files 🎂', d:4000},
+  {t:'> Hadi: Standing by proudly 👑', c:'blue', d:5100},
+  {t:'> Pookie cats: Balloon squad ready 🎈', c:'pink', d:5500},
+  {pb:3, label:'Deploying Birthday Monkeys 🐒', d:5800},
+  {t:'> Goat & Cow: Confetti loaded 🎊', c:'green', d:6900},
+  {t:'> Pookie Mode: ACTIVATED 🐾💖', c:'purple', d:7300},
+  {t:'> 🌸 BIRTHDAY PROTOCOL: READY! 🌸', c:'pink', d:7800},
+];
+
+function runHack(){
+  const lc=document.getElementById('hackLines');
+  const bc=document.getElementById('hackBars');
+  lc.innerHTML=''; bc.innerHTML='';
+  let pbCount=0;
+  hackData.forEach(item=>{
+    if(item.pb){
+      pbCount++;
+      const id='pb'+pbCount;
+      setTimeout(()=>{
+        const wrap=document.createElement('div');
+        wrap.className='cute-progress-wrap';
+        wrap.innerHTML=`<div class="cute-progress-label"><span>${item.label}</span><span id="${id}Pct">0%</span></div><div class="cute-progress-track"><div class="cute-progress-fill" id="${id}Fill"></div></div>`;
+        bc.appendChild(wrap);
+        // animate
+        let pct=0;
+        const iv=setInterval(()=>{
+          pct+=Math.random()*12+5;
+          if(pct>=100){pct=100;clearInterval(iv);}
+          document.getElementById(id+'Fill').style.width=pct+'%';
+          document.getElementById(id+'Pct').textContent=Math.floor(pct)+'%';
+        },80);
+      },item.d);
+    } else {
+      setTimeout(()=>{
+        const d=document.createElement('div');
+        d.className='hack-line '+item.c;
+        d.innerHTML='<span>'+item.t+'</span>';
+        lc.appendChild(d);
+        lc.scrollTop=lc.scrollHeight;
+      },item.d);
+    }
+  });
+  setTimeout(()=>goScene('s3'),9200);
+}
+
+// ===== INTRO SEQUENCE =====
+function runIntro(){
+  const statuses=['🔍 Scanning targets...','🎯 Target locked: Hafsa!','🌸 Initiating cute mode...'];
+  let i=0;
+  const el=document.getElementById('s1Status');
+  const iv=setInterval(()=>{
+    if(i>=statuses.length){clearInterval(iv);return;}
+    el.textContent=statuses[i++];
+  },900);
+  setTimeout(()=>goScene('s2'),3500);
+  setTimeout(()=>runHack(),4000);
+}
+
+// ===== START MISSION =====
+function startMission(){
+  // Switch bg
+  document.getElementById('bg').className='bg-layer cute-mode';
+  showPopup('🌸 Mission Started! So pookie~',window.innerWidth/2-100,window.innerHeight/2-50);
+  goScene('s1');
+  setTimeout(()=>runIntro(),800);
+}
+
+// ===== PARTY INIT =====
+let partyInited=false;
+const partyObserver=new MutationObserver(()=>{
+  if(document.getElementById('s3').classList.contains('active')&&!partyInited){
+    partyInited=true;
+    initParty();
+    partyObserver.disconnect();
+  }
+});
+partyObserver.observe(document.getElementById('s3'),{attributes:true});
+
+function initParty(){
+  document.getElementById('bg').className='bg-layer party-mode';
+  document.getElementById('ticker').style.display='flex';
+  confRunning=true;
+  addParticles(60);
+  startConfetti();
+  setInterval(spawnFloatEmoji,600);
+  setTimeout(()=>showPopup('🎉 Birthday Party Time! 🎀',100,100),500);
+}
+
+// ===== CAKE CUTTING =====
+let cakeCut=false;
+function cutCake(){
+  if(cakeCut)return;
+  cakeCut=true;
+  const big=document.getElementById('cakeBig');
+  const cut=document.getElementById('cakeCutBig');
+  const lbl=document.getElementById('cutLabel');
+  const hint=document.getElementById('clickHint2');
+
+  // Flash
+  const f=document.getElementById('flash');
+  f.style.background='linear-gradient(135deg,#ffb3cc,#d8b4fe)';
+  f.style.opacity='0.8';
+  setTimeout(()=>{f.style.opacity='0';f.style.background='white';},400);
+
+  setTimeout(()=>{
+    big.style.display='none';
+    cut.style.display='block';
+    lbl.textContent='🍰 Cake Cut! So yummy! 🌸';
+    lbl.style.color='var(--pink3)';
+    lbl.style.animation='none';
+    hint.style.display='none';
+
+    // Mega burst
+    for(let i=0;i<5;i++) setTimeout(()=>addParticles(30),i*100);
+
+    // Hearts burst
+    for(let i=0;i<12;i++) setTimeout(spawnFloatEmoji,i*150);
+
+    showPopup('🎂 CAKE CUT! Happy Birthday! 🌸',window.innerWidth/2-130,window.innerHeight/2-80);
+
+    // Change bg
+    document.getElementById('bg').style.background='linear-gradient(135deg,#ffb3cc 0%,#d8b4fe 30%,#bbf7d0 60%,#fde68a 100%)';
+
+  },300);
+}
+</script>
+</body>
+</html>
